@@ -1,4 +1,4 @@
-#define LIBRERIA_H
+#ifndef LIBRERIA_H
 #define LIBRERIA_H
 
 #define MAX_LIBROS 50
