@@ -2,11 +2,6 @@
 #include <string.h>
 #include "libreria.h"
 
-static void limpiarEntrada(void) {
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF) {}
-}
-
 static int leerEntero(int *valor) {
     char linea[100];
     if (fgets(linea, sizeof(linea), stdin) == NULL) return 0;
@@ -63,7 +58,6 @@ int buscarLibro(Libro libros[], int cantidad, int id) {
 
 int registrarLibro(Libro libros[], int *cantidad) {
     Libro nuevo;
-    int i;
 
     if (*cantidad >= MAX_LIBROS) {
         printf("No hay espacio para mas libros.\n");
@@ -241,18 +235,8 @@ void mostrarCierre(Libro libros[], int cantidad, double totalVendido,
                    int cantidadVentas, int cantidadLibrosVendidos,
                    int vendidosPorId[], int ventasPorId[]) {
     int i, indiceMasVendido = -1, mayor = -1;
+    (void)ventasPorId;
 
-    printf("\n--- Cierre de caja ---\n");
-    printf("Total vendido: $%.2f\n", totalVendido);
-    printf("Cantidad de ventas: %d\n", cantidadVentas);
-    printf("Libros vendidos: %d\n", cantidadLibrosVendidos);
-
-    for (i = 0; i < cantidad; i++) {
-        if (vendidosPorId[i] > mayor) {
-            mayor = vendidosPorId[i];
-            indiceMasVendido = i;
-        }
-    }
     printf("\n--- Cierre de caja ---\n");
     printf("Total vendido: $%.2f\n", totalVendido);
     printf("Cantidad de ventas: %d\n", cantidadVentas);
@@ -273,3 +257,4 @@ void mostrarCierre(Libro libros[], int cantidad, double totalVendido,
     }
 
     mostrarStockBajo(libros, cantidad);
+}
